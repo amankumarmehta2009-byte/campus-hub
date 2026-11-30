@@ -6,7 +6,7 @@ The **HTML and CSS are already done**. What is missing is the **JavaScript**. Ev
 
 This project is part of the **Open Source Track** at upGrad School of Technology. It is your chance to make a real open source contribution: pick an issue, write the JavaScript, and raise a Pull Request.
 
-**Live site:** LIVE_SITE_URL
+**Live site:** https://souvikroy-upgradsot.github.io/campus-hub/
 
 ---
 
