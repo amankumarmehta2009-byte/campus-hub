@@ -1,0 +1,33 @@
+// =========================================================
+// Issue #11: Campus gallery slider  [Medium]
+// Card on the page: "Campus Gallery"
+// Edit ONLY this file. Do not change index.html or style.css.
+// =========================================================
+//
+// Elements you will use (already in index.html):
+//   #slideImage                                  the image
+//   #slideCaption                                the caption
+//   #slideNumber                                 the text 1 / 3
+//   #prevBtn, #nextBtn                           the buttons
+//
+// What to build:
+//   1. Use the slides array already given below and a variable let current = 0.
+//   2. Write a function showSlide() that sets #slideImage src and alt, #slideCaption text
+//      and #slideNumber text (for example "2 / 3") from slides[current].
+//   3. Next: add 1 to current. If it goes past the last slide, go back to 0. Then call
+//      showSlide().
+//   4. Prev: subtract 1. If it goes below 0, go to the last slide. Then call showSlide().
+//   5. Auto play: move to the next slide every 3 seconds with setInterval.
+//
+// Concepts: arrays of objects, an index variable, functions, setInterval
+// Bonus (optional): Pause the auto play when the mouse is over the image (mouseenter / mouseleave).
+// =========================================================
+
+const slides = [
+  { src: "assets/slide-1.svg", caption: "Main Building" },
+  { src: "assets/slide-2.svg", caption: "Central Library" },
+  { src: "assets/slide-3.svg", caption: "Sports Ground" },
+];
+
+// Write your code below this line
+

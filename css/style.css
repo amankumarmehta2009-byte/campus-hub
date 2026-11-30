@@ -1,0 +1,241 @@
+/* =========================================================
+   Campus Hub styles
+   All the CSS is ready. Students only write JavaScript.
+   Classes that JavaScript should add or remove are marked
+   with "JS CLASS" so you know they exist.
+   ========================================================= */
+
+:root {
+  --bg: #f4f5f9;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #6b7180;
+  --border: #e3e5ec;
+  --primary: #e5232a;
+  --primary-dark: #b8161c;
+  --success: #138a4b;
+  --error: #d32f2f;
+  --shadow: 0 2px 10px rgba(20, 24, 40, 0.06);
+}
+
+/* JS CLASS: add "dark" to <body> for dark mode (Issue #4) */
+body.dark {
+  --bg: #0f1115;
+  --card: #1a1d24;
+  --text: #eceef2;
+  --muted: #a0a6b4;
+  --border: #2c303a;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { margin: 0; }
+p { margin: 6px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 22px; }
+.brand p { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center; font-weight: 800;
+}
+.site-footer { text-align: center; color: var(--muted); font-size: 14px; padding: 24px; }
+
+/* ---------- Grid and cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  padding: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.card h2 { font-size: 18px; padding-right: 92px; }
+.tag {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 6px;
+}
+.tag.easy { background: #e6f6ee; color: var(--success); }
+.tag.medium { background: #fff3e0; color: #b25e00; }
+.tag.hard { background: #fdeaea; color: var(--primary); }
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 8px;
+  padding: 10px 16px; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s, transform 0.1s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { background: #b9bcc6; cursor: not-allowed; }
+.btn-small { padding: 8px 12px; font-size: 14px; }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-outline:hover { background: var(--border); }
+
+label { font-size: 14px; font-weight: 600; }
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--card);
+  color: var(--text);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+textarea { resize: vertical; }
+.input-row { display: flex; gap: 8px; }
+.input-row input { flex: 1; }
+
+/* JS CLASS: add "input-error" to an input with a wrong value (Issue #12) */
+input.input-error { border-color: var(--error); background: #fff5f5; }
+.error-text { color: var(--error); font-size: 13px; min-height: 16px; margin: 2px 0 4px; }
+.success-text { color: var(--success); font-weight: 600; }
+.status-text { color: var(--muted); font-size: 14px; min-height: 20px; }
+/* JS CLASS: add "error" to a status paragraph to show it in red (Issues #14 to #16) */
+.status-text.error { color: var(--error); }
+
+/* ---------- #1 Light bulb ---------- */
+#bulb { align-self: center; transition: filter 0.3s; }
+/* JS CLASS: add "on" to #bulb to make it glow */
+#bulb.on { filter: drop-shadow(0 0 18px #ffd54a); }
+
+/* ---------- #2 Friend card ---------- */
+.profile { display: flex; gap: 14px; align-items: center; }
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #ffe1e2; color: var(--primary);
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+}
+.status { font-weight: 600; color: var(--muted); }
+/* JS CLASS: add "friends" to #friendStatus */
+.status.friends { color: var(--success); }
+/* JS CLASS: add "added" to #friendBtn */
+#friendBtn.added { background: #6b7180; }
+
+/* ---------- #3 Like ---------- */
+.poster {
+  height: 120px; border-radius: 10px;
+  background: linear-gradient(135deg, #16181d, #3a1012 60%, var(--primary));
+  color: #fff; display: grid; place-items: center;
+  font-weight: 800; font-size: 22px; letter-spacing: 0.08em;
+}
+.like-row { display: flex; align-items: center; gap: 12px; }
+.like-btn {
+  border: 1.5px solid var(--border); background: transparent; color: var(--text);
+  border-radius: 99px; padding: 6px 14px; font-size: 15px; cursor: pointer;
+}
+/* JS CLASS: add "liked" to #likeBtn */
+.like-btn.liked { background: #ffe8ec; color: #e1306c; border-color: #e1306c; }
+
+/* ---------- #6 Character counter ---------- */
+.counter { font-size: 13px; color: var(--muted); text-align: right; }
+/* JS CLASS: add "limit" to the .counter paragraph when 130 or more characters are typed */
+.counter.limit { color: var(--error); font-weight: 700; }
+
+/* ---------- #7 Clock ---------- */
+.greeting { font-size: 18px; font-weight: 600; }
+.clock { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+/* ---------- #8 Countdown ---------- */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.countdown div { background: var(--bg); border-radius: 10px; padding: 10px 4px; }
+.countdown span { display: block; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.countdown small { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+
+/* ---------- #9 Grocery list ---------- */
+.todo-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.todo-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+}
+.todo-list li span { flex: 1; cursor: pointer; }
+.todo-list li button {
+  border: none; background: transparent; color: var(--error); font-weight: 700; cursor: pointer;
+}
+/* JS CLASS: add "done" to an <li> to strike it through */
+.todo-list li.done span { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- #10 FAQ ---------- */
+.faq-item { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.faq-question {
+  width: 100%; text-align: left; padding: 10px 12px;
+  background: transparent; border: none; color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.faq-question::after { content: "+"; float: right; font-weight: 800; }
+.faq-answer { display: none; padding: 0 12px 10px; margin: 0; color: var(--muted); }
+/* JS CLASS: add "open" to a .faq-item to show its answer */
+.faq-item.open .faq-answer { display: block; }
+.faq-item.open .faq-question::after { content: "-"; }
+
+/* ---------- #11 Slider ---------- */
+.slide { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; }
+.caption { font-weight: 600; text-align: center; }
+.slider-controls { display: flex; align-items: center; justify-content: space-between; }
+
+/* ---------- #13 Quiz ---------- */
+.quiz-question { font-weight: 600; font-size: 16px; }
+.quiz-options { display: grid; gap: 8px; }
+.option {
+  text-align: left; padding: 10px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  background: transparent; color: var(--text); font: inherit; cursor: pointer;
+}
+.option:hover { border-color: var(--primary); }
+.option:disabled { cursor: default; }
+/* JS CLASS: add "correct" or "wrong" to an option button */
+.option.correct { border-color: var(--success); background: #e6f6ee; color: #0b5d33; }
+.option.wrong { border-color: var(--error); background: #fdeaea; color: #8e1b1b; }
+.result { font-weight: 700; font-size: 16px; }
+
+/* ---------- #14 to #16 API cards ---------- */
+.user-photo { border-radius: 50%; align-self: center; object-fit: cover; border: 3px solid var(--border); }
+#card-user { text-align: center; }
+.quote { margin: 0; font-size: 17px; font-style: italic; line-height: 1.5; border-left: 4px solid var(--primary); padding-left: 12px; }
+.author { text-align: right; font-weight: 600; color: var(--muted); }
+.dog-photo { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; background: var(--bg); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .site-header { padding: 14px 16px; }
+  .grid { padding: 16px; gap: 14px; }
+  .brand p { display: none; }
+}
