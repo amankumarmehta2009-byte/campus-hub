@@ -23,3 +23,27 @@
 
 // Write your code below this line
 
+const bulb = document.getElementById("bulb");
+const bulbBtn = document.getElementById("bulbBtn");
+
+let isOn = false;
+
+bulbBtn.addEventListener("click", function () {
+    isOn = !isOn;
+
+    if (isOn) {
+        // Turn ON the bulb
+        bulb.src = "assets/bulb-on.svg";
+        bulb.alt = "Light bulb is on";
+        bulb.classList.add("on");
+        bulbBtn.textContent = "Turn Off";
+    } else {
+        // Turn OFF the bulb
+        bulb.src = "assets/bulb-off.svg";
+        bulb.alt = "Light bulb is off";
+        bulb.classList.remove("on");
+        bulbBtn.textContent = "Turn On";
+    }
+});
+
+
